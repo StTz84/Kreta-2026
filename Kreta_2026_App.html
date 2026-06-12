@@ -1,0 +1,1030 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>Kreta 2026 🌊</title>
+<style>
+  :root {
+    --blue:       #1A6EA8;
+    --blue-dark:  #0B3D6E;
+    --blue-light: #D0E8F5;
+    --green:      #5A8A2A;
+    --green-dark: #3A5A1C;
+    --green-light:#E8F4D0;
+    --sand:       #F5EFE0;
+    --sand-dark:  #E8DEC8;
+    --sea:        #00C4CC;
+    --orange:     #E07A20;
+    --white:      #FFFFFF;
+    --text:       #1C2833;
+    --gray:       #6B7280;
+    --gray-light: #F3F4F6;
+    --radius:     14px;
+    --tab-h:      64px;
+    --header-h:   56px;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+  html, body { height: 100%; overflow: hidden; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: var(--sand); color: var(--text); }
+
+  /* ── SPLASH ── */
+  #splash {
+    position: fixed; inset: 0; z-index: 999;
+    background: linear-gradient(160deg, var(--blue-dark) 0%, #1a7aaa 50%, #00A8A8 100%);
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px;
+    transition: opacity .5s ease;
+  }
+  #splash .wave { font-size: 64px; animation: bob 2s ease-in-out infinite; }
+  #splash h1 { font-size: 32px; font-weight: 800; color: #fff; letter-spacing: -1px; }
+  #splash p  { font-size: 15px; color: rgba(255,255,255,.75); }
+  #splash .dots { display: flex; gap: 6px; margin-top: 20px; }
+  #splash .dot { width: 8px; height: 8px; border-radius: 50%; background: rgba(255,255,255,.4); animation: pulse 1.2s ease-in-out infinite; }
+  #splash .dot:nth-child(2) { animation-delay: .2s; }
+  #splash .dot:nth-child(3) { animation-delay: .4s; }
+  @keyframes bob { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-8px)} }
+  @keyframes pulse { 0%,100%{opacity:.4;transform:scale(1)} 50%{opacity:1;transform:scale(1.3)} }
+
+  /* ── SHELL ── */
+  #app { height: 100vh; display: flex; flex-direction: column; }
+  header {
+    height: var(--header-h); flex-shrink: 0;
+    background: var(--blue-dark);
+    display: flex; align-items: center; padding: 0 16px; gap: 12px;
+    box-shadow: 0 2px 8px rgba(0,0,0,.25);
+  }
+  header .back-btn {
+    width: 32px; height: 32px; border-radius: 50%; background: rgba(255,255,255,.15);
+    display: none; align-items: center; justify-content: center;
+    border: none; color: #fff; font-size: 18px; cursor: pointer;
+  }
+  header .back-btn.show { display: flex; }
+  header h2 { flex: 1; font-size: 17px; font-weight: 700; color: #fff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  header .plan-badge {
+    padding: 4px 10px; border-radius: 20px; font-size: 12px; font-weight: 700;
+    background: rgba(255,255,255,.2); color: #fff;
+  }
+
+  /* ── CONTENT AREA ── */
+  #content { flex: 1; overflow-y: auto; overflow-x: hidden; -webkit-overflow-scrolling: touch; }
+
+  /* ── TAB BAR ── */
+  nav {
+    height: var(--tab-h); flex-shrink: 0;
+    background: var(--white); border-top: 1px solid #E5E7EB;
+    display: flex; box-shadow: 0 -2px 12px rgba(0,0,0,.08);
+  }
+  nav button {
+    flex: 1; border: none; background: none; cursor: pointer;
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px;
+    font-size: 10px; font-weight: 600; color: var(--gray); padding: 6px 2px;
+    transition: color .2s;
+  }
+  nav button .icon { font-size: 22px; line-height: 1; transition: transform .2s; }
+  nav button.active { color: var(--blue-dark); }
+  nav button.active .icon { transform: scale(1.15); }
+
+  /* ── VIEWS ── */
+  .view { display: none; }
+  .view.active { display: block; }
+
+  /* ── HOME ── */
+  .home-hero {
+    background: linear-gradient(160deg, var(--blue-dark) 0%, #1a7aaa 60%, #00A8A8 100%);
+    padding: 28px 20px 40px; text-align: center; position: relative; overflow: hidden;
+  }
+  .home-hero::after {
+    content: ''; position: absolute; bottom: -1px; left: 0; right: 0; height: 24px;
+    background: var(--sand); clip-path: ellipse(55% 100% at 50% 100%);
+  }
+  .home-hero .hero-wave { font-size: 48px; margin-bottom: 8px; animation: bob 3s ease-in-out infinite; }
+  .home-hero h1 { font-size: 28px; font-weight: 800; color: #fff; letter-spacing: -1px; }
+  .home-hero .sub { font-size: 14px; color: rgba(255,255,255,.8); margin-top: 4px; }
+  .home-hero .meta { display: flex; gap: 8px; justify-content: center; margin-top: 16px; flex-wrap: wrap; }
+  .meta-chip {
+    background: rgba(255,255,255,.2); color: #fff; border-radius: 20px;
+    padding: 5px 12px; font-size: 12px; font-weight: 600;
+  }
+
+  .section-label {
+    font-size: 11px; font-weight: 800; color: var(--gray); letter-spacing: .08em; text-transform: uppercase;
+    padding: 20px 16px 8px;
+  }
+
+  .plan-card {
+    margin: 0 16px 12px; border-radius: var(--radius); overflow: hidden;
+    box-shadow: 0 2px 12px rgba(0,0,0,.1); cursor: pointer;
+    transition: transform .15s, box-shadow .15s;
+    active: transform: scale(.98);
+  }
+  .plan-card:active { transform: scale(.98); box-shadow: 0 1px 6px rgba(0,0,0,.08); }
+  .plan-card-header {
+    padding: 16px 18px; color: #fff; display: flex; align-items: center; gap: 14px;
+  }
+  .plan-card-header .big-emoji { font-size: 36px; }
+  .plan-card-header .info h3 { font-size: 18px; font-weight: 800; }
+  .plan-card-header .info p  { font-size: 13px; opacity: .85; margin-top: 2px; }
+  .plan-card-body { background: #fff; padding: 14px 18px; }
+  .plan-card-body .days-row { display: flex; gap: 6px; flex-wrap: wrap; }
+  .day-chip {
+    padding: 4px 10px; border-radius: 20px; font-size: 11px; font-weight: 700;
+    background: var(--gray-light); color: var(--gray);
+  }
+  .plan-card-body .cta {
+    margin-top: 12px; text-align: right; font-size: 13px; font-weight: 700;
+    display: flex; align-items: center; justify-content: flex-end; gap: 4px;
+  }
+
+  .info-cards { padding: 0 16px 16px; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .info-card {
+    background: #fff; border-radius: var(--radius); padding: 14px;
+    box-shadow: 0 1px 6px rgba(0,0,0,.07);
+  }
+  .info-card .ic-icon { font-size: 24px; margin-bottom: 6px; }
+  .info-card .ic-label { font-size: 10px; font-weight: 700; color: var(--gray); text-transform: uppercase; letter-spacing: .06em; }
+  .info-card .ic-value { font-size: 14px; font-weight: 700; color: var(--text); margin-top: 2px; }
+
+  /* ── DAY LIST ── */
+  .days-list { padding: 12px 16px; }
+  .day-row {
+    background: #fff; border-radius: var(--radius); margin-bottom: 10px;
+    box-shadow: 0 1px 6px rgba(0,0,0,.07); cursor: pointer; overflow: hidden;
+    display: flex; align-items: stretch; transition: transform .15s;
+  }
+  .day-row:active { transform: scale(.98); }
+  .day-row .day-accent { width: 6px; flex-shrink: 0; }
+  .day-row .day-content { flex: 1; padding: 14px 14px 14px 12px; display: flex; align-items: center; gap: 12px; }
+  .day-row .day-num { font-size: 11px; font-weight: 800; color: var(--gray); min-width: 28px; }
+  .day-row .day-emoji { font-size: 28px; }
+  .day-row .day-info { flex: 1; }
+  .day-row .day-info .day-date { font-size: 11px; color: var(--gray); }
+  .day-row .day-info .day-title { font-size: 15px; font-weight: 700; margin-top: 1px; }
+  .day-row .day-arrow { font-size: 16px; color: var(--gray); }
+  .day-row .done-badge {
+    width: 22px; height: 22px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 13px; margin-right: 4px;
+  }
+  .day-row .done-badge.complete { background: #D1FAE5; }
+  .day-row .done-badge.partial  { background: #FEF3C7; }
+  .day-row .done-badge.none     { background: var(--gray-light); }
+
+  /* ── DAY DETAIL ── */
+  #day-detail { display: none; }
+  #day-detail.active { display: block; }
+
+  .day-hero {
+    padding: 20px 18px 24px; color: #fff; position: relative; overflow: hidden;
+  }
+  .day-hero::after {
+    content: ''; position: absolute; bottom: -1px; left: 0; right: 0; height: 20px;
+    background: var(--sand); clip-path: ellipse(55% 100% at 50% 100%);
+  }
+  .day-hero .dh-tag { font-size: 11px; font-weight: 800; opacity: .75; text-transform: uppercase; letter-spacing: .08em; }
+  .day-hero .dh-title { font-size: 24px; font-weight: 800; letter-spacing: -.5px; margin-top: 4px; }
+  .day-hero .dh-date  { font-size: 14px; opacity: .8; margin-top: 2px; }
+  .day-hero .dh-emoji { font-size: 52px; position: absolute; right: 18px; top: 16px; opacity: .35; }
+
+  .section-header {
+    padding: 18px 16px 8px; display: flex; align-items: center; gap: 8px;
+  }
+  .section-header .sh-icon { font-size: 18px; }
+  .section-header .sh-text { font-size: 13px; font-weight: 800; text-transform: uppercase; letter-spacing: .07em; color: var(--gray); }
+
+  .schedule-list { padding: 0 16px 4px; display: flex; flex-direction: column; gap: 0; }
+  .schedule-item {
+    display: flex; gap: 12px; position: relative; padding-bottom: 0;
+  }
+  .schedule-item .si-left {
+    display: flex; flex-direction: column; align-items: center; width: 72px; flex-shrink: 0;
+  }
+  .schedule-item .si-time {
+    font-size: 11px; font-weight: 700; color: var(--gray); text-align: center;
+    padding-top: 14px; line-height: 1.2;
+  }
+  .schedule-item .si-line {
+    width: 2px; flex: 1; margin-top: 4px;
+    background: linear-gradient(to bottom, #E5E7EB 0%, #E5E7EB 100%);
+    min-height: 24px;
+  }
+  .schedule-item:last-child .si-line { display: none; }
+  .schedule-item .si-dot {
+    width: 10px; height: 10px; border-radius: 50%; border: 2px solid currentColor;
+    background: #fff; margin-top: 16px; flex-shrink: 0;
+  }
+  .schedule-item .si-card {
+    flex: 1; background: #fff; border-radius: var(--radius);
+    padding: 12px 14px; margin: 8px 0 8px 0;
+    box-shadow: 0 1px 6px rgba(0,0,0,.07);
+    cursor: pointer; transition: box-shadow .15s;
+    display: flex; align-items: flex-start; gap: 10px;
+  }
+  .schedule-item .si-card:active { box-shadow: 0 1px 3px rgba(0,0,0,.05); }
+  .schedule-item .si-check {
+    width: 22px; height: 22px; border-radius: 6px; border: 2px solid #E5E7EB;
+    flex-shrink: 0; margin-top: 1px; display: flex; align-items: center; justify-content: center;
+    transition: all .2s; background: #fff;
+  }
+  .schedule-item .si-check.checked { background: #10B981; border-color: #10B981; color: #fff; font-size: 13px; }
+  .schedule-item .si-body { flex: 1; }
+  .schedule-item .si-act { font-size: 14px; font-weight: 600; line-height: 1.3; }
+  .schedule-item .si-act.checked-text { text-decoration: line-through; color: var(--gray); }
+  .schedule-item .si-note { font-size: 12px; color: var(--gray); margin-top: 3px; line-height: 1.4; }
+  .schedule-item .si-maps {
+    display: inline-flex; align-items: center; gap: 4px;
+    margin-top: 6px; padding: 4px 8px; border-radius: 8px;
+    background: #EFF6FF; color: #1D4ED8; font-size: 11px; font-weight: 700;
+    text-decoration: none;
+  }
+
+  .tips-list { padding: 4px 16px 20px; display: flex; flex-direction: column; gap: 8px; }
+  .tip-item {
+    background: #fff; border-radius: var(--radius); padding: 12px 14px;
+    box-shadow: 0 1px 6px rgba(0,0,0,.06); display: flex; gap: 10px; align-items: flex-start;
+  }
+  .tip-item .tip-icon { font-size: 20px; flex-shrink: 0; }
+  .tip-item .tip-body { flex: 1; }
+  .tip-item .tip-text { font-size: 13px; color: var(--text); line-height: 1.4; }
+  .tip-item .tip-maps {
+    display: inline-flex; align-items: center; gap: 4px;
+    margin-top: 6px; padding: 4px 8px; border-radius: 8px;
+    background: #EFF6FF; color: #1D4ED8; font-size: 11px; font-weight: 700;
+    text-decoration: none;
+  }
+
+  /* ── CHECKLIST ── */
+  .checklist-hero {
+    background: linear-gradient(135deg, #1C3A5E 0%, var(--blue) 100%);
+    padding: 20px 20px 32px; color: #fff; position: relative; overflow: hidden;
+  }
+  .checklist-hero::after {
+    content: ''; position: absolute; bottom: -1px; left: 0; right: 0; height: 24px;
+    background: var(--sand); clip-path: ellipse(55% 100% at 50% 100%);
+  }
+  .checklist-hero h2 { font-size: 22px; font-weight: 800; }
+  .checklist-hero p  { font-size: 13px; opacity: .8; margin-top: 4px; }
+  .checklist-hero .progress-bar {
+    margin-top: 14px; background: rgba(255,255,255,.25); border-radius: 6px; height: 8px; overflow: hidden;
+  }
+  .checklist-hero .progress-fill {
+    height: 100%; border-radius: 6px; background: #10B981; transition: width .4s ease;
+  }
+  .checklist-hero .progress-text {
+    font-size: 12px; margin-top: 6px; opacity: .8;
+  }
+
+  .cl-group { padding: 0 16px 4px; }
+  .cl-group-label {
+    font-size: 11px; font-weight: 800; color: var(--gray); letter-spacing: .08em;
+    text-transform: uppercase; padding: 16px 0 8px;
+  }
+  .cl-item {
+    background: #fff; border-radius: var(--radius); padding: 14px;
+    box-shadow: 0 1px 6px rgba(0,0,0,.06); margin-bottom: 8px;
+    display: flex; align-items: center; gap: 12px; cursor: pointer;
+    transition: transform .12s;
+  }
+  .cl-item:active { transform: scale(.98); }
+  .cl-check {
+    width: 26px; height: 26px; border-radius: 8px; border: 2px solid #E5E7EB;
+    flex-shrink: 0; display: flex; align-items: center; justify-content: center;
+    transition: all .2s; background: #fff; font-size: 15px;
+  }
+  .cl-check.checked { background: #10B981; border-color: #10B981; color: #fff; }
+  .cl-text { flex: 1; font-size: 14px; line-height: 1.4; }
+  .cl-text.checked-text { text-decoration: line-through; color: var(--gray); }
+  .cl-reset-btn {
+    margin: 8px 16px 24px; padding: 12px; background: #fff; border: 2px solid #E5E7EB;
+    border-radius: var(--radius); font-size: 14px; font-weight: 600; color: var(--gray);
+    text-align: center; cursor: pointer; width: calc(100% - 32px);
+  }
+
+  /* ── INFO / DISTANCES ── */
+  .info-hero {
+    background: linear-gradient(135deg, var(--green-dark) 0%, var(--green) 100%);
+    padding: 20px 20px 32px; color: #fff; position: relative; overflow: hidden;
+  }
+  .info-hero::after {
+    content: ''; position: absolute; bottom: -1px; left: 0; right: 0; height: 24px;
+    background: var(--sand); clip-path: ellipse(55% 100% at 50% 100%);
+  }
+  .info-hero h2 { font-size: 22px; font-weight: 800; }
+  .info-hero p  { font-size: 13px; opacity: .8; margin-top: 4px; }
+
+  .dist-table { padding: 8px 16px 20px; }
+  .dist-row {
+    background: #fff; border-radius: var(--radius); padding: 12px 14px;
+    margin-bottom: 8px; box-shadow: 0 1px 6px rgba(0,0,0,.06);
+    display: flex; align-items: center; gap: 10px;
+  }
+  .dist-icon { font-size: 20px; flex-shrink: 0; }
+  .dist-info { flex: 1; }
+  .dist-name { font-size: 14px; font-weight: 600; }
+  .dist-note { font-size: 12px; color: var(--gray); margin-top: 2px; }
+  .dist-time {
+    font-size: 14px; font-weight: 800; color: var(--blue-dark);
+    background: var(--blue-light); padding: 4px 10px; border-radius: 10px; white-space: nowrap;
+  }
+  .dist-maps-btn {
+    width: 36px; height: 36px; border-radius: 10px; background: #EFF6FF;
+    display: flex; align-items: center; justify-content: center; text-decoration: none;
+    font-size: 18px; flex-shrink: 0;
+  }
+
+  .restaurants-section { padding: 0 16px 20px; }
+  .rest-card {
+    background: #fff; border-radius: var(--radius); padding: 14px;
+    margin-bottom: 10px; box-shadow: 0 1px 6px rgba(0,0,0,.07);
+    display: flex; align-items: flex-start; gap: 12px;
+  }
+  .rest-emoji { font-size: 32px; flex-shrink: 0; }
+  .rest-info { flex: 1; }
+  .rest-name { font-size: 15px; font-weight: 700; }
+  .rest-rating { font-size: 12px; color: var(--orange); font-weight: 700; }
+  .rest-detail { font-size: 12px; color: var(--gray); margin-top: 3px; line-height: 1.4; }
+  .rest-maps {
+    display: inline-flex; align-items: center; gap: 4px; margin-top: 8px;
+    padding: 5px 10px; border-radius: 8px; background: #EFF6FF;
+    color: #1D4ED8; font-size: 11px; font-weight: 700; text-decoration: none;
+  }
+  .rest-phone {
+    display: inline-flex; align-items: center; gap: 4px; margin-top: 4px; margin-left: 6px;
+    padding: 5px 10px; border-radius: 8px; background: #F0FDF4;
+    color: #166534; font-size: 11px; font-weight: 700; text-decoration: none;
+  }
+
+  /* ── TRANSITIONS ── */
+  .view { animation: fadeIn .25s ease; }
+  @keyframes fadeIn { from{opacity:0;transform:translateY(6px)} to{opacity:1;transform:none} }
+
+  /* ── SCROLL PADDING ── */
+  #content > .view { padding-bottom: 16px; }
+
+  /* ── ACTIVE PLAN INDICATOR ── */
+  .plan-toggle {
+    display: flex; gap: 0; margin: 12px 16px 0; border-radius: var(--radius); overflow: hidden;
+    box-shadow: 0 1px 6px rgba(0,0,0,.1);
+  }
+  .plan-toggle button {
+    flex: 1; padding: 10px; border: none; font-size: 13px; font-weight: 700;
+    cursor: pointer; transition: all .2s; background: #fff; color: var(--gray);
+  }
+  .plan-toggle button.active-a { background: var(--blue-dark); color: #fff; }
+  .plan-toggle button.active-b { background: var(--green-dark); color: #fff; }
+</style>
+</head>
+<body>
+
+<!-- SPLASH -->
+<div id="splash">
+  <div class="wave">🌊</div>
+  <h1>Kreta 2026</h1>
+  <p>Reiseplan · Villa Loutra</p>
+  <div class="dots"><div class="dot"></div><div class="dot"></div><div class="dot"></div></div>
+</div>
+
+<!-- APP SHELL -->
+<div id="app">
+  <header>
+    <button class="back-btn" id="backBtn" onclick="goBack()">‹</button>
+    <h2 id="headerTitle">Kreta 2026 🌊</h2>
+    <span class="plan-badge" id="headerBadge" style="display:none"></span>
+  </header>
+
+  <div id="content">
+
+    <!-- HOME VIEW -->
+    <div class="view active" id="view-home">
+      <div class="home-hero">
+        <div class="hero-wave">🌊</div>
+        <h1>Kreta 2026</h1>
+        <p class="sub">Villa Loutra · Rethymno · Flughafen HER</p>
+        <div class="meta">
+          <span class="meta-chip">📅 07.–17. Oktober</span>
+          <span class="meta-chip">👥 8 Personen</span>
+          <span class="meta-chip">🏠 Villa Loutra</span>
+        </div>
+      </div>
+
+      <p class="section-label">Reisepläne</p>
+
+      <div class="plan-card" onclick="openPlan('A')">
+        <div class="plan-card-header" style="background:linear-gradient(135deg,#0B3D6E,#1A6EA8)">
+          <div class="big-emoji">✈️</div>
+          <div class="info">
+            <h3>Plan A – Vorhut</h3>
+            <p>07.–10. Oktober · 4 Erwachsene · 3 Nächte</p>
+          </div>
+        </div>
+        <div class="plan-card-body">
+          <div class="days-row" id="daysA"></div>
+          <div class="cta" style="color:#1A6EA8">Tagesplan öffnen →</div>
+        </div>
+      </div>
+
+      <div class="plan-card" onclick="openPlan('B')">
+        <div class="plan-card-header" style="background:linear-gradient(135deg,#3A5A1C,#5A8A2A)">
+          <div class="big-emoji">🏖️</div>
+          <div class="info">
+            <h3>Plan B – Große Gruppe</h3>
+            <p>10.–17. Oktober · 8 Personen · 7 Nächte</p>
+          </div>
+        </div>
+        <div class="plan-card-body">
+          <div class="days-row" id="daysB"></div>
+          <div class="cta" style="color:#5A8A2A">Tagesplan öffnen →</div>
+        </div>
+      </div>
+
+      <p class="section-label">Schnellinfo</p>
+      <div class="info-cards">
+        <div class="info-card">
+          <div class="ic-icon">🏠</div>
+          <div class="ic-label">Unterkunft</div>
+          <div class="ic-value">Villa Loutra</div>
+        </div>
+        <div class="info-card">
+          <div class="ic-icon">✈️</div>
+          <div class="ic-label">Flughafen</div>
+          <div class="ic-value">Heraklion HER</div>
+        </div>
+        <div class="info-card">
+          <div class="ic-icon">🌡️</div>
+          <div class="ic-label">Wetter Oktober</div>
+          <div class="ic-value">22–26°C</div>
+        </div>
+        <div class="info-card">
+          <div class="ic-icon">🌊</div>
+          <div class="ic-label">Meerwasser</div>
+          <div class="ic-value">ca. 23°C</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- DAYS VIEW (Plan A or B) -->
+    <div class="view" id="view-days">
+      <div class="plan-toggle">
+        <button id="toggleA" onclick="switchPlan('A')">✈️ Plan A</button>
+        <button id="toggleB" onclick="switchPlan('B')">🏖️ Plan B</button>
+      </div>
+      <div class="days-list" id="daysList"></div>
+    </div>
+
+    <!-- DAY DETAIL VIEW -->
+    <div class="view" id="view-day">
+      <div id="dayHero" class="day-hero"></div>
+      <div id="daySchedule"></div>
+      <div id="dayTips"></div>
+    </div>
+
+    <!-- CHECKLIST VIEW -->
+    <div class="view" id="view-check">
+      <div class="checklist-hero">
+        <h2>☑️ Buchungs-Checkliste</h2>
+        <p>Alles erledigt vor dem Abflug?</p>
+        <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+        <div class="progress-text" id="progressText">0 von 15 erledigt</div>
+      </div>
+      <div id="checklistContent"></div>
+      <div class="cl-reset-btn" onclick="resetChecklist()">🔄 Alle zurücksetzen</div>
+    </div>
+
+    <!-- INFO VIEW -->
+    <div class="view" id="view-info">
+      <div class="info-hero">
+        <h2>🗺️ Entfernungen & Infos</h2>
+        <p>Fahrzeiten ab Villa Loutra</p>
+      </div>
+      <div class="dist-table" id="distTable"></div>
+      <p class="section-label">Restaurants</p>
+      <div class="restaurants-section" id="restaurantsList"></div>
+    </div>
+
+  </div><!-- /content -->
+
+  <nav>
+    <button onclick="showView('home')" id="nav-home" class="active">
+      <span class="icon">🏠</span>Start
+    </button>
+    <button onclick="showView('days'); renderDays()" id="nav-days">
+      <span class="icon">📅</span>Tage
+    </button>
+    <button onclick="showView('check'); renderChecklist()" id="nav-check">
+      <span class="icon">☑️</span>Checkliste
+    </button>
+    <button onclick="showView('info'); renderInfo()" id="nav-info">
+      <span class="icon">ℹ️</span>Infos
+    </button>
+  </nav>
+</div>
+
+<script>
+// ── DATA ────────────────────────────────────────────────────────────────────────
+const PLAN_A = {
+  title:"Plan A – Vorhut", subtitle:"07.–10. Oktober 2026 · 4 Erwachsene",
+  color:"#1A6EA8", colorDark:"#0B3D6E", colorLight:"#D0E8F5", emoji:"✈️",
+  days:[
+    { day:1, date:"Mi. 07. Oktober", title:"Ankunft & Rethymno", emoji:"✈️",
+      schedule:[
+        {time:"nachmittags",activity:"Ankunft Flughafen HER",note:"Mietwagen abholen (vorab gebucht!)",maps:"https://www.google.com/maps/search/?api=1&query=Heraklion+International+Airport"},
+        {time:"14:30–15:30",activity:"Fahrt zur Villa Loutra",note:"~1h via E75, schöne Küstenstraße",maps:"https://www.google.com/maps/search/?api=1&query=Loutra+Rethymno+Crete+Greece"},
+        {time:"15:30–17:00",activity:"Villa beziehen",note:"Erste Erkundung des Gartens / Pools",maps:null},
+        {time:"17:30–19:30",activity:"Rethymno Altstadt",note:"Venezianischer Leuchtturm, Fortezza-Burg",maps:"https://www.google.com/maps/search/?api=1&query=Rethymno+Old+Town+Crete"},
+        {time:"19:30–22:00",activity:"Abendessen – Avli Restaurant",note:"Reservierung! ☎ +30 28310 26213",maps:"https://www.google.com/maps/search/?api=1&query=Avli+Restaurant+Rethymno+Crete"},
+      ],
+      tips:[
+        {icon:"🛒",text:"Supermarkt: Lidl/AB Vassilopoulos in Rethymno – Frühstück für 3 Tage kaufen",maps:"https://www.google.com/maps/search/?api=1&query=Rethymno+supermarket+Crete"},
+        {icon:"🏰",text:"Fortezza-Burg: 4€ Eintritt, schöner Sonnenuntergang. Di. oft geschlossen.",maps:"https://www.google.com/maps/search/?api=1&query=Fortezza+Castle+Rethymno+Crete"},
+        {icon:"🚗",text:"Parken: Kostenlos außerhalb der Altstadt (10 min Fußweg)",maps:null},
+      ]},
+    { day:2, date:"Do. 08. Oktober", title:"Elafonissi & Balos", emoji:"🏖️",
+      schedule:[
+        {time:"07:00–07:30",activity:"Frühstück Villa",note:"Frühzeitig aufbrechen!",maps:null},
+        {time:"07:30–09:20",activity:"Fahrt nach Elafonissi",note:"~110 km via Chania, ca. 1h 50min",maps:"https://www.google.com/maps/search/?api=1&query=Elafonissi+Beach+Crete+Greece"},
+        {time:"09:30–12:30",activity:"Elafonissi Beach",note:"Rosasandstrand, türkises Flachwasser, Insel erkunden",maps:"https://www.google.com/maps/search/?api=1&query=Elafonissi+Beach+Crete+Greece"},
+        {time:"12:30–13:30",activity:"Mittagessen vor Ort",note:"Taverna beim Parkplatz",maps:null},
+        {time:"13:30–15:00",activity:"Fahrt Balos Lagune",note:"~50 km, Schotterpiste letzter Abschnitt",maps:"https://www.google.com/maps/search/?api=1&query=Balos+Lagoon+Crete+Greece"},
+        {time:"15:00–17:30",activity:"Balos Lagune",note:"20 min Fußweg bergab – türkisfarbenes Paradies!",maps:"https://www.google.com/maps/search/?api=1&query=Balos+Lagoon+Crete+Greece"},
+        {time:"17:30–19:30",activity:"Rückfahrt zur Villa",note:"~1h 40min via Kissamos–E75",maps:null},
+      ],
+      tips:[
+        {icon:"⏰",text:"Elafonissi: Vor 10 Uhr ankommen – im Oktober fast menschenleer!",maps:"https://www.google.com/maps/search/?api=1&query=Elafonissi+Beach+Crete+Greece"},
+        {icon:"🚗",text:"Balos: Schotterpiste ~8km, langsam fahren. Alternative: Fähre ab Kissamos ~30€",maps:"https://www.google.com/maps/search/?api=1&query=Balos+Lagoon+Crete+Greece"},
+        {icon:"💧",text:"3–4L Wasser/Person mitnehmen – kaum Schatten an beiden Stränden!",maps:null},
+        {icon:"👟",text:"Gutes Schuhwerk für 20min-Aufstieg zurück vom Balos-Parkplatz",maps:null},
+      ]},
+    { day:3, date:"Fr. 09. Oktober", title:"Kourtaliotiko & Preveli", emoji:"🌿",
+      schedule:[
+        {time:"08:30–09:00",activity:"Frühstück Villa",note:"Entspannter Morgen – kurze Anfahrt heute!",maps:null},
+        {time:"09:00–09:45",activity:"Fahrt Kourtaliotiko-Schlucht",note:"~35 km südlich der Villa, ca. 45min",maps:"https://www.google.com/maps/search/?api=1&query=Kourtaliotiko+Gorge+Crete+Greece"},
+        {time:"09:45–11:30",activity:"Kourtaliotiko-Schlucht & Wasserfall",note:"15min Spaziergang, kostenlos",maps:"https://www.google.com/maps/search/?api=1&query=Kourtaliotiko+Gorge+Crete+Greece"},
+        {time:"11:30–12:30",activity:"Preveli-Kloster",note:"Kurze Besichtigung, schöner Meerblick",maps:"https://www.google.com/maps/search/?api=1&query=Preveli+Monastery+Crete+Greece"},
+        {time:"13:00–15:30",activity:"Preveli-Palmenstrand",note:"30min Fußweg bergab – einziger Palmenstrand Europas!",maps:"https://www.google.com/maps/search/?api=1&query=Preveli+Palm+Beach+Crete+Greece"},
+        {time:"15:30–16:30",activity:"Mittagessen beim Kloster",note:"Café/Taverna beim Klostereingang",maps:"https://www.google.com/maps/search/?api=1&query=Preveli+Monastery+Crete+Greece"},
+        {time:"17:30–18:30",activity:"Rückfahrt zur Villa",note:"~40 km, ~55min",maps:null},
+        {time:"19:30–21:30",activity:"Letztes Abendessen als Vorhut",note:"Avli Rethymno oder Villa-BBQ 🍖",maps:"https://www.google.com/maps/search/?api=1&query=Avli+Restaurant+Rethymno+Crete"},
+      ],
+      tips:[
+        {icon:"🌴",text:"Preveli: Einziger Palmenstrand Europas – UNESCO-geschützt!",maps:"https://www.google.com/maps/search/?api=1&query=Preveli+Palm+Beach+Crete+Greece"},
+        {icon:"👟",text:"Fußweg Preveli: 30min bergab und bergauf – gute Schuhe!",maps:"https://www.google.com/maps/search/?api=1&query=Preveli+Monastery+Crete+Greece"},
+        {icon:"🏊",text:"Kourtaliotiko-Wasserfall: Kühl aber schwimmbar! Wasserschuhe hilfreich.",maps:"https://www.google.com/maps/search/?api=1&query=Kourtaliotiko+Gorge+Crete+Greece"},
+      ]},
+    { day:4, date:"Sa. 10. Oktober", title:"Samaria & Übergabe", emoji:"🥾",
+      schedule:[
+        {time:"05:45–06:15",activity:"Frühstück & Aufbruch",note:"Sehr früh – langer Wandertag!",maps:null},
+        {time:"06:15–07:45",activity:"Fahrt Samaria-Eingang (Omalos)",note:"~110 km via Chania, ~1h 30min",maps:"https://www.google.com/maps/search/?api=1&query=Samaria+Gorge+Entrance+Xyloskalo+Crete"},
+        {time:"08:00–14:00",activity:"Samaria-Schlucht wandern",note:"16 km bergab, 5–6h, 5€ Eintritt",maps:"https://www.google.com/maps/search/?api=1&query=Samaria+Gorge+Entrance+Xyloskalo+Crete"},
+        {time:"14:00–15:30",activity:"Agia Roumeli – Strand & Essen",note:"Verdient! Direkt am Meer 🌊",maps:"https://www.google.com/maps/search/?api=1&query=Agia+Roumeli+Crete+Greece"},
+        {time:"16:00",activity:"Fähre nach Sfakia",note:"~16€/Person, ca. 1h Fahrt",maps:"https://www.google.com/maps/search/?api=1&query=Agia+Roumeli+Crete+Greece"},
+        {time:"~19:00",activity:"Gruppe B landet HER",note:"Mietwagen für Gruppe B bereit",maps:"https://www.google.com/maps/search/?api=1&query=Heraklion+International+Airport"},
+        {time:"20:30–22:30",activity:"Willkommensessen alle 8 – Avli",note:"Reservierung nötig! ☎ +30 28310 26213",maps:"https://www.google.com/maps/search/?api=1&query=Avli+Restaurant+Rethymno+Crete"},
+      ],
+      tips:[
+        {icon:"⚠️",text:"Samaria: Öffnung bis ~31.10. – Status prüfen auf www.samaria.gr",maps:"https://www.google.com/maps/search/?api=1&query=Samaria+Gorge+Entrance+Xyloskalo+Crete"},
+        {icon:"👟",text:"Wanderschuhe mit Knöchelstütze PFLICHT! Hauptunfallursache: falsches Schuhwerk",maps:null},
+        {icon:"🎒",text:"2L Wasser/Person + Snacks + Sonnencreme unbedingt einpacken",maps:null},
+        {icon:"🚌",text:"Fähre + Bus zurück einplanen – kein Rückweg zum Startpunkt!",maps:null},
+      ]},
+  ]
+};
+
+const PLAN_B = {
+  title:"Plan B – Große Gruppe", subtitle:"10.–17. Oktober 2026 · 8 Personen",
+  color:"#5A8A2A", colorDark:"#3A5A1C", colorLight:"#E8F4D0", emoji:"🏖️",
+  days:[
+    { day:1, date:"Sa. 10. Oktober", title:"Ankunft – Alle zusammen!", emoji:"🤝",
+      schedule:[
+        {time:"~19:00",activity:"Ankunft Flughafen HER",note:"Vorhut holt Gruppe B ab",maps:"https://www.google.com/maps/search/?api=1&query=Heraklion+International+Airport"},
+        {time:"19:00–20:00",activity:"Mietwagen + Fahrt Villa Loutra",note:"~1h – Vorhut zeigt die Villa",maps:"https://www.google.com/maps/search/?api=1&query=Loutra+Rethymno+Crete+Greece"},
+        {time:"20:00–20:30",activity:"Zimmer beziehen",note:"Willkommensdrink auf der Terrasse 🥂",maps:null},
+        {time:"20:30–23:00",activity:"Willkommensessen – Avli Rethymno",note:"Alle 8! ☎ +30 28310 26213",maps:"https://www.google.com/maps/search/?api=1&query=Avli+Restaurant+Rethymno+Crete"},
+      ],
+      tips:[
+        {icon:"🍽️",text:"Avli: mind. 3 Tage vorher für 8 Personen reservieren!",maps:"https://www.google.com/maps/search/?api=1&query=Avli+Restaurant+Rethymno+Crete"},
+        {icon:"🚗",text:"2 weitere Mietwagen für Gruppe B: vorab online buchen!",maps:"https://www.google.com/maps/search/?api=1&query=Heraklion+International+Airport"},
+        {icon:"🛒",text:"Lebensmittel für Frühstücke in Rethymno kaufen – spart viel!",maps:"https://www.google.com/maps/search/?api=1&query=Rethymno+supermarket+Crete"},
+      ]},
+    { day:2, date:"So. 11. Oktober", title:"Seitan Limania & Chania", emoji:"🏰",
+      schedule:[
+        {time:"08:00–08:30",activity:"Frühstück Villa",note:"",maps:null},
+        {time:"08:30–09:40",activity:"Fahrt Seitan Limania",note:"~90 km via Chania, ~1h 10min",maps:"https://www.google.com/maps/search/?api=1&query=Seitan+Limania+Beach+Crete+Greece"},
+        {time:"09:30–12:00",activity:"Seitan Limania Strand",note:"Spektakuläre türkise Fjordbucht – früh = keine Massen!",maps:"https://www.google.com/maps/search/?api=1&query=Seitan+Limania+Beach+Crete+Greece"},
+        {time:"12:00–13:00",activity:"Weiterfahrt Chania",note:"~20 km, ~25min",maps:"https://www.google.com/maps/search/?api=1&query=Venetian+Harbour+Chania+Crete"},
+        {time:"13:00–14:30",activity:"Mittagessen – Tamam Restaurant Chania",note:"Altstadt, sehr empfohlen",maps:"https://www.google.com/maps/search/?api=1&query=Tamam+Restaurant+Chania+Crete"},
+        {time:"14:30–17:30",activity:"Venezianischer Hafen Chania",note:"Bummeln, Leuchtturm, Einkaufen",maps:"https://www.google.com/maps/search/?api=1&query=Venetian+Harbour+Chania+Crete"},
+        {time:"17:30–18:30",activity:"Rückfahrt zur Villa",note:"~80 km, ~1h",maps:null},
+      ],
+      tips:[
+        {icon:"⏰",text:"Seitan Limania: UNBEDINGT vor 10 Uhr! Steiler Abstieg – gute Schuhe für alle!",maps:"https://www.google.com/maps/search/?api=1&query=Seitan+Limania+Beach+Crete+Greece"},
+        {icon:"🏰",text:"Chania: Venezianischer Leuchtturm, Janissaren-Moschee, Markthalle – kostenlos",maps:"https://www.google.com/maps/search/?api=1&query=Venetian+Harbour+Chania+Crete"},
+        {icon:"🛍️",text:"Chania Markthalle: Olivenöl, Honig, Kräuter als Souvenir kaufen",maps:"https://www.google.com/maps/search/?api=1&query=Venetian+Harbour+Chania+Crete"},
+      ]},
+    { day:3, date:"Mo. 12. Oktober", title:"Knossos & Potamos Beach", emoji:"🏛️",
+      schedule:[
+        {time:"08:00–08:30",activity:"Frühstück Villa",note:"",maps:null},
+        {time:"08:30–09:40",activity:"Fahrt nach Knossos",note:"~90 km, ~1h 10min via E75",maps:"https://www.google.com/maps/search/?api=1&query=Palace+of+Knossos+Crete+Greece"},
+        {time:"09:45–12:30",activity:"Palast von Knossos",note:"15€ (u25 kostenlos!) – Audioguide empfohlen",maps:"https://www.google.com/maps/search/?api=1&query=Palace+of+Knossos+Crete+Greece"},
+        {time:"12:30–14:00",activity:"Mittagessen – Peskesi Heraklion",note:"Reservierung nötig! ☎ +30 281 028 8887",maps:"https://www.google.com/maps/search/?api=1&query=Peskesi+Restaurant+Heraklion+Crete"},
+        {time:"14:30–17:30",activity:"Potamos Beach (Malia)",note:"Feinsandiger Strand, flaches Wasser, ideal für Teens",maps:"https://www.google.com/maps/search/?api=1&query=Potamos+Beach+Malia+Crete"},
+        {time:"17:30–18:30",activity:"Rückfahrt Villa",note:"~80 km, ~1h",maps:null},
+        {time:"19:30–21:30",activity:"Abendessen – Avli Rethymno",note:"☎ +30 28310 26213",maps:"https://www.google.com/maps/search/?api=1&query=Avli+Restaurant+Rethymno+Crete"},
+      ],
+      tips:[
+        {icon:"🎧",text:"Knossos Audioguide: ~5€/Gerät – sehr empfohlen, Minotaurus-Story für Teens!",maps:"https://www.google.com/maps/search/?api=1&query=Palace+of+Knossos+Crete+Greece"},
+        {icon:"🏖️",text:"Potamos Beach: Liegestühle ~12€/Paar, Parkplatz kostenlos",maps:"https://www.google.com/maps/search/?api=1&query=Potamos+Beach+Malia+Crete"},
+        {icon:"⚠️",text:"Chalali Restaurant: Montag geschlossen → Peskesi (Reservierung!)",maps:"https://www.google.com/maps/search/?api=1&query=Peskesi+Restaurant+Heraklion+Crete"},
+      ]},
+    { day:4, date:"Di. 13. Oktober", title:"Lasithi & Zeushöhle", emoji:"⛰️",
+      schedule:[
+        {time:"08:30–09:00",activity:"Frühstück Villa",note:"",maps:null},
+        {time:"09:00–10:30",activity:"Fahrt Lasithi-Hochebene",note:"~100 km, ~1h 30min – spektakuläre Bergstraße",maps:"https://www.google.com/maps/search/?api=1&query=Lasithi+Plateau+Crete+Greece"},
+        {time:"10:30–12:30",activity:"Diktäische Höhle (Zeushöhle)",note:"6€/Person – Öffnung vorab prüfen!",maps:"https://www.google.com/maps/search/?api=1&query=Diktaion+Cave+Psychro+Crete+Greece"},
+        {time:"13:00–14:00",activity:"Mittagessen in Psychro",note:"Taverna am Höhleneingang",maps:"https://www.google.com/maps/search/?api=1&query=Diktaion+Cave+Psychro+Crete+Greece"},
+        {time:"14:30–15:30",activity:"Dorf Kritsa",note:"Töpfer, Honigstände, Bergtaverna",maps:"https://www.google.com/maps/search/?api=1&query=Kritsa+Village+Crete+Greece"},
+        {time:"15:30–17:30",activity:"Agios Nikolaos Stadtbummel",note:"Hafen, Voulismeni-See, Einkaufen",maps:"https://www.google.com/maps/search/?api=1&query=Agios+Nikolaos+Harbour+Crete+Greece"},
+        {time:"17:30–19:00",activity:"Rückfahrt Villa",note:"~130 km, ~1h 40min",maps:null},
+      ],
+      tips:[
+        {icon:"⚠️",text:"Zeushöhle: Öffnungsstatus 2026 prüfen auf odysseus.culture.gr",maps:"https://www.google.com/maps/search/?api=1&query=Diktaion+Cave+Psychro+Crete+Greece"},
+        {icon:"🍎",text:"Lasithi im Oktober: Apfelernte – Straßenstände mit frischen Äpfeln nutzen!",maps:"https://www.google.com/maps/search/?api=1&query=Lasithi+Plateau+Crete+Greece"},
+        {icon:"🚢",text:"Alternative: Spinalonga ab Elounda – Fähre ~15€, sehr beeindruckend",maps:"https://www.google.com/maps/search/?api=1&query=Spinalonga+Island+Crete+Greece"},
+      ]},
+    { day:5, date:"Mi. 14. Oktober", title:"Matala Beach & Südküste", emoji:"🌊",
+      schedule:[
+        {time:"07:30–08:00",activity:"Frühstück & Aufbruch",note:"Früh los – langer Tag Südküste!",maps:null},
+        {time:"08:00–09:20",activity:"Fahrt nach Matala",note:"~100 km, ~1h 20min via E75 Ost",maps:"https://www.google.com/maps/search/?api=1&query=Matala+Beach+Crete+Greece"},
+        {time:"09:30–13:00",activity:"Matala Beach",note:"Hippie-Strand, Höhlenwohnungen (6€)",maps:"https://www.google.com/maps/search/?api=1&query=Matala+Beach+Crete+Greece"},
+        {time:"13:00–14:30",activity:"Mittagessen in Matala",note:"Hafenrestaurant, frischer Fisch 🐟",maps:"https://www.google.com/maps/search/?api=1&query=Matala+Beach+Crete+Greece"},
+        {time:"15:00–17:30",activity:"Agia Galini",note:"Malerischer Hafen, Entspannungsstrand",maps:"https://www.google.com/maps/search/?api=1&query=Agia+Galini+Harbour+Crete+Greece"},
+        {time:"17:30–19:00",activity:"Rückfahrt Villa",note:"~75 km, ~1h via E75",maps:null},
+      ],
+      tips:[
+        {icon:"🎸",text:"Matala für Teens: Joni Mitchell & Bob Dylan lebten hier in den Höhlen – Hippie-Geschichte!",maps:"https://www.google.com/maps/search/?api=1&query=Matala+Beach+Crete+Greece"},
+        {icon:"🕳️",text:"Höhlenwohnungen: 6€ Eintritt – absolut empfehlenswert, einzigartig auf Kreta!",maps:"https://www.google.com/maps/search/?api=1&query=Matala+Beach+Crete+Greece"},
+        {icon:"🐟",text:"Agia Galini: Kleiner Fischerhafen, weniger touristisch als Matala",maps:"https://www.google.com/maps/search/?api=1&query=Agia+Galini+Harbour+Crete+Greece"},
+      ]},
+    { day:6, date:"Do. 15. Oktober", title:"Milatos-Höhle & Elounda", emoji:"🕌",
+      schedule:[
+        {time:"08:00–08:30",activity:"Frühstück Villa",note:"",maps:null},
+        {time:"08:30–10:00",activity:"Fahrt nach Milatos",note:"~115 km, ~1h 30min",maps:"https://www.google.com/maps/search/?api=1&query=Milatos+Cave+Crete+Greece"},
+        {time:"10:00–11:30",activity:"Milatos-Höhle",note:"Taschenlampen mitbringen! Kostenlos, sehr mystisch 🔦",maps:"https://www.google.com/maps/search/?api=1&query=Milatos+Cave+Crete+Greece"},
+        {time:"11:30–13:00",activity:"Mittagessen in Milatos",note:"Kleines Fischerdorf, direkter Meerblick",maps:"https://www.google.com/maps/search/?api=1&query=Milatos+Cave+Crete+Greece"},
+        {time:"13:30–15:30",activity:"Elounda / Mirabello-Bucht",note:"Schönste Bucht Kretas, Spinalonga sichtbar",maps:"https://www.google.com/maps/search/?api=1&query=Elounda+Mirabello+Bay+Crete+Greece"},
+        {time:"15:30–16:30",activity:"Optional: Fähre Spinalonga",note:"~15€/Person – Lepra-Insel sehr beeindruckend",maps:"https://www.google.com/maps/search/?api=1&query=Spinalonga+Island+Crete+Greece"},
+        {time:"16:30–18:00",activity:"Rückfahrt Villa",note:"~130 km, ~1h 40min",maps:null},
+      ],
+      tips:[
+        {icon:"🔦",text:"Milatos: Jeder braucht eine Taschenlampe – großes Abenteuer für Teens!",maps:"https://www.google.com/maps/search/?api=1&query=Milatos+Cave+Crete+Greece"},
+        {icon:"🚢",text:"Spinalonga: Letzte aktive Lepra-Kolonie Europas bis 1957. Fähre ab Elounda ~15€",maps:"https://www.google.com/maps/search/?api=1&query=Spinalonga+Island+Crete+Greece"},
+        {icon:"📸",text:"Mirabello-Bucht: Fotografisch spektakulär – schönster Ausblick auf ganz Kreta!",maps:"https://www.google.com/maps/search/?api=1&query=Elounda+Mirabello+Bay+Crete+Greece"},
+      ]},
+    { day:7, date:"Fr. 16. Oktober", title:"Freier Tag & Abschlussessen", emoji:"🎉",
+      schedule:[
+        {time:"09:00–10:00",activity:"Ausschlafen & Frühstück Villa",note:"Letzter freier Morgen!",maps:null},
+        {time:"10:00–13:00",activity:"Freie Zeit",note:"Pool, Strandtag Rethymno oder Stadtbummel",maps:"https://www.google.com/maps/search/?api=1&query=Rethymno+Beach+Crete+Greece"},
+        {time:"15:00–17:30",activity:"Rethymno Altstadt & Shopping",note:"Souvenirs, Olivenöl, Raki kaufen 🫙",maps:"https://www.google.com/maps/search/?api=1&query=Rethymno+Old+Town+Crete"},
+        {time:"17:00–18:00",activity:"Sonnenuntergang Fortezza-Burg",note:"4€ Eintritt – traumhafter Blick!",maps:"https://www.google.com/maps/search/?api=1&query=Fortezza+Castle+Rethymno+Crete"},
+        {time:"19:30–23:00",activity:"Großes Abschlussessen – Avli Rethymno",note:"4.7★ – für 8 Pers. PFLICHT-Reservierung! ☎ +30 28310 26213",maps:"https://www.google.com/maps/search/?api=1&query=Avli+Restaurant+Rethymno+Crete"},
+      ],
+      tips:[
+        {icon:"🍽️",text:"Avli: +30 28310 26213 – für 8 Pers. mind. 3 Tage vorher reservieren!",maps:"https://www.google.com/maps/search/?api=1&query=Avli+Restaurant+Rethymno+Crete"},
+        {icon:"🌅",text:"Sonnenuntergang von der Fortezza-Burg Rethymno – 4€ Eintritt",maps:"https://www.google.com/maps/search/?api=1&query=Fortezza+Castle+Rethymno+Crete"},
+        {icon:"🎁",text:"Souvenirs: Kretisches Olivenöl (kaltgepresst), Thymian-Honig, Raki/Tsikoudia",maps:"https://www.google.com/maps/search/?api=1&query=Rethymno+Old+Town+Crete"},
+      ]},
+    { day:8, date:"Sa. 17. Oktober", title:"Abreise – Kalό Taxίdi!", emoji:"✈️",
+      schedule:[
+        {time:"07:00–08:00",activity:"Frühstück & letztes Packen",note:"Villa ordentlich hinterlassen",maps:null},
+        {time:"08:00–09:00",activity:"Fahrt zum Flughafen HER",note:"~80 km, ~1h – Puffer einplanen!",maps:"https://www.google.com/maps/search/?api=1&query=Heraklion+International+Airport"},
+        {time:"09:00–09:30",activity:"Mietwagen abgeben (voll getankt!)",note:"Tankstelle beim Flughafen",maps:"https://www.google.com/maps/search/?api=1&query=Heraklion+International+Airport"},
+        {time:"09:30+",activity:"Check-in & Abflug HER",note:"Mind. 2h vor Abflug einplanen",maps:"https://www.google.com/maps/search/?api=1&query=Heraklion+International+Airport"},
+      ],
+      tips:[
+        {icon:"⏰",text:"Aufbruch: Mind. 2,5h vor Abflug von der Villa losfahren!",maps:null},
+        {icon:"⛽",text:"Alle Mietwagen VOLL tanken vor Rückgabe – spart 20–40€ pro Auto",maps:"https://www.google.com/maps/search/?api=1&query=Heraklion+International+Airport"},
+        {icon:"🧳",text:"Olivenöl: In Plastikbeutel + Kleidung einwickeln (Druckverlust im Flieger!)",maps:null},
+      ]},
+  ]
+};
+
+const CHECKLIST_DATA = [
+  {id:"flug",       text:"Flüge alle 8 Personen gebucht",                     group:"Buchungen"},
+  {id:"auto_a",     text:"Mietwagen Plan A (1x 4-Sitzer, 07.–10.10.)",        group:"Buchungen"},
+  {id:"auto_b",     text:"Mietwagen Plan B (2–3x ab 10.10. ab HER)",          group:"Buchungen"},
+  {id:"villa",      text:"Villa Loutra gebucht (07.–17.10., 10 Nächte)",       group:"Buchungen"},
+  {id:"avli_w",     text:"Avli: Willkommensessen 10.10. (8 Pers.) reserviert", group:"Reservierungen"},
+  {id:"avli_f",     text:"Avli: Abschlussessen 16.10. (8 Pers.) reserviert",  group:"Reservierungen"},
+  {id:"peskesi",    text:"Peskesi Heraklion: 12.10. reserviert",              group:"Reservierungen"},
+  {id:"knossos",    text:"Knossos Tickets online kaufen (odysseus.culture.gr)",group:"Tickets & Prüfungen"},
+  {id:"samaria",    text:"Samaria-Öffnung Oktober 2026 bestätigen",            group:"Tickets & Prüfungen"},
+  {id:"zeus",       text:"Zeushöhle-Öffnung 2026 prüfen",                     group:"Tickets & Prüfungen"},
+  {id:"maps_dl",    text:"Google Maps Kreta offline laden (alle Fahrer!)",     group:"Vorbereitung"},
+  {id:"lampe",      text:"Taschenlampen einpacken (mind. 2 Stück – Höhlen!)", group:"Vorbereitung"},
+  {id:"schuhe",     text:"Wanderschuhe für alle (Samaria, Seitan, Preveli)",   group:"Vorbereitung"},
+  {id:"wasser",     text:"Wasserflaschen (2L/Person für Wandertage)",          group:"Vorbereitung"},
+  {id:"snorkel",    text:"Schnorkel-Set einpacken (Seitan Limania)",           group:"Vorbereitung"},
+];
+
+const DISTANCES = [
+  {icon:"✈️", name:"Flughafen Heraklion (HER)", note:"~80 km · Autobahn E75 Ost", time:"~1h 00min", maps:"https://www.google.com/maps/search/?api=1&query=Heraklion+International+Airport"},
+  {icon:"🏛️", name:"Rethymno Altstadt", note:"~25 km · Küstenstraße", time:"~25–30min", maps:"https://www.google.com/maps/search/?api=1&query=Rethymno+Old+Town+Crete"},
+  {icon:"🏰", name:"Chania Altstadt", note:"~80 km · Autobahn E75 West", time:"~1h 00min", maps:"https://www.google.com/maps/search/?api=1&query=Venetian+Harbour+Chania+Crete"},
+  {icon:"🏖️", name:"Elafonissi Beach", note:"~130 km · via Kissamos", time:"~1h 50min", maps:"https://www.google.com/maps/search/?api=1&query=Elafonissi+Beach+Crete+Greece"},
+  {icon:"🏝️", name:"Balos Lagune", note:"~120 km · via Kissamos (Schotterpiste!)", time:"~1h 40min", maps:"https://www.google.com/maps/search/?api=1&query=Balos+Lagoon+Crete+Greece"},
+  {icon:"🌊", name:"Seitan Limania", note:"~90 km · via Chania", time:"~1h 10min", maps:"https://www.google.com/maps/search/?api=1&query=Seitan+Limania+Beach+Crete+Greece"},
+  {icon:"🥾", name:"Samaria-Schlucht (Omalos)", note:"~110 km · via Chania", time:"~1h 30min", maps:"https://www.google.com/maps/search/?api=1&query=Samaria+Gorge+Entrance+Xyloskalo+Crete"},
+  {icon:"🌿", name:"Kourtaliotiko-Schlucht", note:"~35 km · Südlich der Villa!", time:"~45min", maps:"https://www.google.com/maps/search/?api=1&query=Kourtaliotiko+Gorge+Crete+Greece"},
+  {icon:"🌴", name:"Preveli-Palmenstrand", note:"~40 km · südlich Rethymno", time:"~55min", maps:"https://www.google.com/maps/search/?api=1&query=Preveli+Palm+Beach+Crete+Greece"},
+  {icon:"🏛️", name:"Knossos / Heraklion", note:"~90 km · Autobahn E75 Ost", time:"~1h 10min", maps:"https://www.google.com/maps/search/?api=1&query=Palace+of+Knossos+Crete+Greece"},
+  {icon:"⛰️", name:"Lasithi-Hochebene / Zeushöhle", note:"~100 km · via Heraklion", time:"~1h 30min", maps:"https://www.google.com/maps/search/?api=1&query=Lasithi+Plateau+Crete+Greece"},
+  {icon:"🌊", name:"Matala Beach", note:"~100 km · via Heraklion", time:"~1h 20min", maps:"https://www.google.com/maps/search/?api=1&query=Matala+Beach+Crete+Greece"},
+  {icon:"⚓", name:"Agios Nikolaos / Elounda", note:"~130 km · via Heraklion", time:"~1h 40min", maps:"https://www.google.com/maps/search/?api=1&query=Agios+Nikolaos+Harbour+Crete+Greece"},
+  {icon:"🕌", name:"Milatos-Höhle", note:"~115 km · via Heraklion", time:"~1h 30min", maps:"https://www.google.com/maps/search/?api=1&query=Milatos+Cave+Crete+Greece"},
+];
+
+const RESTAURANTS = [
+  {emoji:"🍽️", name:"Avli Restaurant", rating:"⭐ 4.7 / 5", location:"Rethymno", detail:"Wunderschöner Innenhof, kretische Küche. Hauptrestaurant für die ganze Reise!\nReservierung: ☎ +30 28310 26213", maps:"https://www.google.com/maps/search/?api=1&query=Avli+Restaurant+Rethymno+Crete", phone:"tel:+302831026213"},
+  {emoji:"🥩", name:"Peskesi", rating:"⭐ 4.8 / 5", location:"Heraklion", detail:"Farm-to-Table, bestes kretisches Essen. Montag: Plan B Tag 3\nReservierung: ☎ +30 281 028 8887", maps:"https://www.google.com/maps/search/?api=1&query=Peskesi+Restaurant+Heraklion+Crete", phone:"tel:+302810288887"},
+  {emoji:"🫒", name:"Tamam Restaurant", rating:"⭐ 4.6 / 5", location:"Chania", detail:"In ehem. Hamam, vegetarierfreundlich. Plan B Tag 2 (Mittag)", maps:"https://www.google.com/maps/search/?api=1&query=Tamam+Restaurant+Chania+Crete", phone:null},
+  {emoji:"🐟", name:"Chalali", rating:"⭐ 4.8 / 5", location:"Heraklion", detail:"Authentisch kretisch. ACHTUNG: Montag geschlossen!", maps:"https://www.google.com/maps/search/?api=1&query=Chalali+Restaurant+Heraklion+Crete", phone:null},
+  {emoji:"🏰", name:"Veneto Restaurant", rating:"⭐ 4.6 / 5", location:"Rethymno", detail:"Venezianisches Gewölbe, romantisch. Alternative zu Avli.", maps:"https://www.google.com/maps/search/?api=1&query=Veneto+Restaurant+Rethymno+Crete", phone:null},
+];
+
+// ── STATE ────────────────────────────────────────────────────────────────────────
+let currentView = 'home';
+let currentPlan = 'B';
+let currentDayIndex = null;
+let navStack = [];
+let checkedItems = JSON.parse(localStorage.getItem('kreta_checks') || '{}');
+let doneDays = JSON.parse(localStorage.getItem('kreta_days') || '{}');
+
+// ── INIT ─────────────────────────────────────────────────────────────────────────
+window.addEventListener('load', () => {
+  // Build home day chips
+  const pa = PLAN_A.days.map(d => `<span class="day-chip">${d.emoji} ${d.date.split('.')[0]+'.'+d.date.split('.')[1]}</span>`).join('');
+  const pb = PLAN_B.days.map(d => `<span class="day-chip">${d.emoji} ${d.date.split('.')[0]+'.'+d.date.split('.')[1]}</span>`).join('');
+  document.getElementById('daysA').innerHTML = pa;
+  document.getElementById('daysB').innerHTML = pb;
+
+  setTimeout(() => {
+    document.getElementById('splash').style.opacity = '0';
+    setTimeout(() => document.getElementById('splash').remove(), 500);
+  }, 1800);
+});
+
+// ── NAVIGATION ───────────────────────────────────────────────────────────────────
+function showView(v) {
+  document.querySelectorAll('.view').forEach(el => el.classList.remove('active'));
+  document.getElementById('view-' + v).classList.add('active');
+  document.querySelectorAll('nav button').forEach(b => b.classList.remove('active'));
+  document.getElementById('nav-' + v)?.classList.add('active');
+  document.getElementById('backBtn').classList.remove('show');
+  document.getElementById('headerBadge').style.display = 'none';
+  currentView = v;
+  navStack = [];
+  const titles = {home:'Kreta 2026 🌊', days:'Tagesübersicht', check:'Checkliste', info:'Infos & Karte'};
+  document.getElementById('headerTitle').textContent = titles[v] || 'Kreta 2026 🌊';
+  document.getElementById('content').scrollTop = 0;
+}
+
+function openPlan(plan) {
+  currentPlan = plan;
+  showView('days');
+  renderDays();
+}
+
+function switchPlan(plan) {
+  currentPlan = plan;
+  renderDays();
+}
+
+function openDay(planKey, dayIdx) {
+  currentPlan = planKey;
+  currentDayIndex = dayIdx;
+  navStack = [currentView];
+  const plan = planKey === 'A' ? PLAN_A : PLAN_B;
+  const day = plan.days[dayIdx];
+  document.getElementById('backBtn').classList.add('show');
+  const badge = document.getElementById('headerBadge');
+  badge.style.display = '';
+  badge.textContent = planKey === 'A' ? '✈️ Plan A' : '🏖️ Plan B';
+  document.getElementById('headerTitle').textContent = `Tag ${day.day} – ${day.title}`;
+  renderDayDetail(plan, day);
+  document.querySelectorAll('.view').forEach(el => el.classList.remove('active'));
+  document.getElementById('view-day').classList.add('active');
+  document.getElementById('content').scrollTop = 0;
+}
+
+function goBack() {
+  if (navStack.length > 0) {
+    const prev = navStack.pop();
+    if (prev === 'days') {
+      showView('days');
+      renderDays();
+    } else {
+      showView(prev || 'home');
+    }
+  } else {
+    showView('home');
+  }
+}
+
+// ── RENDER DAYS ──────────────────────────────────────────────────────────────────
+function renderDays() {
+  const plan = currentPlan === 'A' ? PLAN_A : PLAN_B;
+  const ta = document.getElementById('toggleA');
+  const tb = document.getElementById('toggleB');
+  ta.className = currentPlan === 'A' ? 'active-a' : '';
+  tb.className = currentPlan === 'B' ? 'active-b' : '';
+
+  const list = document.getElementById('daysList');
+  const color = plan.color;
+  list.innerHTML = plan.days.map((day, i) => {
+    const key = currentPlan + '_' + i;
+    const total = day.schedule.length;
+    const done = day.schedule.filter((_, si) => doneDays[key + '_' + si]).length;
+    let badge = '', badgeClass = 'none';
+    if (done === total && total > 0) { badge = '✓'; badgeClass = 'complete'; }
+    else if (done > 0) { badge = done; badgeClass = 'partial'; }
+    else { badge = ''; }
+    return `
+    <div class="day-row" onclick="openDay('${currentPlan}', ${i})">
+      <div class="day-accent" style="background:${color}"></div>
+      <div class="day-content">
+        <div class="day-num">Tag ${day.day}</div>
+        <div class="day-emoji">${day.emoji}</div>
+        <div class="day-info">
+          <div class="day-date">${day.date}</div>
+          <div class="day-title">${day.title}</div>
+        </div>
+        <div class="done-badge ${badgeClass}">${badge}</div>
+        <div class="day-arrow">›</div>
+      </div>
+    </div>`;
+  }).join('');
+  document.getElementById('headerTitle').textContent = plan.title;
+}
+
+// ── RENDER DAY DETAIL ────────────────────────────────────────────────────────────
+function renderDayDetail(plan, day) {
+  const i = plan.days.indexOf(day);
+  const color = plan.color;
+  const colorDark = plan.colorDark;
+
+  document.getElementById('dayHero').innerHTML = `
+    <div class="dh-tag">${plan.title} · Tag ${day.day}</div>
+    <div class="dh-title">${day.title}</div>
+    <div class="dh-date">${day.date}</div>
+    <div class="dh-emoji">${day.emoji}</div>`;
+  document.getElementById('dayHero').style.background =
+    `linear-gradient(135deg, ${colorDark} 0%, ${color} 100%)`;
+
+  // Schedule
+  let sched = `<div class="section-header"><span class="sh-icon">🕐</span><span class="sh-text">Tagesplan</span></div>
+    <div class="schedule-list">`;
+  day.schedule.forEach((item, si) => {
+    const key = currentPlan + '_' + i + '_' + si;
+    const checked = doneDays[key];
+    const mapsBtn = item.maps
+      ? `<a class="si-maps" href="${item.maps}" target="_blank">📍 Maps öffnen</a>` : '';
+    sched += `
+    <div class="schedule-item">
+      <div class="si-left">
+        <div class="si-time">${item.time}</div>
+        <div class="si-line" style="background:${color}33"></div>
+      </div>
+      <div class="si-card" onclick="toggleDay('${key}', this)">
+        <div class="si-check ${checked ? 'checked' : ''}">${checked ? '✓' : ''}</div>
+        <div class="si-body">
+          <div class="si-act ${checked ? 'checked-text' : ''}">${item.activity}</div>
+          ${item.note ? `<div class="si-note">${item.note}</div>` : ''}
+          ${mapsBtn}
+        </div>
+      </div>
+    </div>`;
+  });
+  sched += '</div>';
+  document.getElementById('daySchedule').innerHTML = sched;
+
+  // Tips
+  if (day.tips && day.tips.length) {
+    let tips = `<div class="section-header"><span class="sh-icon">💡</span><span class="sh-text">Tipps & Hinweise</span></div>
+      <div class="tips-list">`;
+    day.tips.forEach(tip => {
+      const mapsBtn = tip.maps
+        ? `<a class="tip-maps" href="${tip.maps}" target="_blank">📍 Maps</a>` : '';
+      tips += `
+      <div class="tip-item">
+        <div class="tip-icon">${tip.icon}</div>
+        <div class="tip-body">
+          <div class="tip-text">${tip.text}</div>
+          ${mapsBtn}
+        </div>
+      </div>`;
+    });
+    tips += '</div>';
+    document.getElementById('dayTips').innerHTML = tips;
+  } else {
+    document.getElementById('dayTips').innerHTML = '';
+  }
+}
+
+function toggleDay(key, cardEl) {
+  doneDays[key] = !doneDays[key];
+  localStorage.setItem('kreta_days', JSON.stringify(doneDays));
+  const check = cardEl.querySelector('.si-check');
+  const act = cardEl.querySelector('.si-act');
+  if (doneDays[key]) {
+    check.classList.add('checked'); check.textContent = '✓';
+    act.classList.add('checked-text');
+  } else {
+    check.classList.remove('checked'); check.textContent = '';
+    act.classList.remove('checked-text');
+  }
+}
+
+// ── RENDER CHECKLIST ─────────────────────────────────────────────────────────────
+function renderChecklist() {
+  const total = CHECKLIST_DATA.length;
+  const done = CHECKLIST_DATA.filter(item => checkedItems[item.id]).length;
+  document.getElementById('progressFill').style.width = (done/total*100) + '%';
+  document.getElementById('progressText').textContent = `${done} von ${total} erledigt`;
+
+  const groups = {};
+  CHECKLIST_DATA.forEach(item => {
+    if (!groups[item.group]) groups[item.group] = [];
+    groups[item.group].push(item);
+  });
+
+  let html = '';
+  Object.entries(groups).forEach(([grp, items]) => {
+    html += `<div class="cl-group"><div class="cl-group-label">${grp}</div>`;
+    items.forEach(item => {
+      const checked = checkedItems[item.id];
+      html += `
+      <div class="cl-item" onclick="toggleCheck('${item.id}', this)">
+        <div class="cl-check ${checked ? 'checked' : ''}">${checked ? '✓' : ''}</div>
+        <div class="cl-text ${checked ? 'checked-text' : ''}">${item.text}</div>
+      </div>`;
+    });
+    html += '</div>';
+  });
+  document.getElementById('checklistContent').innerHTML = html;
+}
+
+function toggleCheck(id, rowEl) {
+  checkedItems[id] = !checkedItems[id];
+  localStorage.setItem('kreta_checks', JSON.stringify(checkedItems));
+  const check = rowEl.querySelector('.cl-check');
+  const text = rowEl.querySelector('.cl-text');
+  if (checkedItems[id]) {
+    check.classList.add('checked'); check.textContent = '✓';
+    text.classList.add('checked-text');
+  } else {
+    check.classList.remove('checked'); check.textContent = '';
+    text.classList.remove('checked-text');
+  }
+  const total = CHECKLIST_DATA.length;
+  const done = CHECKLIST_DATA.filter(item => checkedItems[item.id]).length;
+  document.getElementById('progressFill').style.width = (done/total*100) + '%';
+  document.getElementById('progressText').textContent = `${done} von ${total} erledigt`;
+}
+
+function resetChecklist() {
+  if (confirm('Alle Häkchen zurücksetzen?')) {
+    checkedItems = {};
+    localStorage.setItem('kreta_checks', '{}');
+    renderChecklist();
+  }
+}
+
+// ── RENDER INFO ──────────────────────────────────────────────────────────────────
+function renderInfo() {
+  document.getElementById('distTable').innerHTML = DISTANCES.map(d => `
+    <div class="dist-row">
+      <div class="dist-icon">${d.icon}</div>
+      <div class="dist-info">
+        <div class="dist-name">${d.name}</div>
+        <div class="dist-note">${d.note}</div>
+      </div>
+      <div class="dist-time">${d.time}</div>
+      <a class="dist-maps-btn" href="${d.maps}" target="_blank">📍</a>
+    </div>`).join('');
+
+  document.getElementById('restaurantsList').innerHTML = RESTAURANTS.map(r => `
+    <div class="rest-card">
+      <div class="rest-emoji">${r.emoji}</div>
+      <div class="rest-info">
+        <div class="rest-name">${r.name}</div>
+        <div class="rest-rating">${r.rating} · ${r.location}</div>
+        <div class="rest-detail">${r.detail.replace(/\n/g,'<br>')}</div>
+        <div>
+          <a class="rest-maps" href="${r.maps}" target="_blank">📍 Maps</a>
+          ${r.phone ? `<a class="rest-phone" href="${r.phone}">📞 Anrufen</a>` : ''}
+        </div>
+      </div>
+    </div>`).join('');
+}
+</script>
+</body>
+</html>
